@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Mohamed Beji — Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --bg: #0a0a0f;
+      --surface: #13131a;
+      --card: #1a1a25;
+      --accent1: #ff6b35;
+      --accent2: #7c3aed;
+      --accent3: #06d6a0;
+      --text: #f0f0f5;
+      --text-muted: #8888a8;
+      --border: rgba(255,255,255,0.07);
+      --glow1: rgba(255,107,53,0.15);
+      --glow2: rgba(124,58,237,0.15);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 300;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* ── BACKGROUND BLOBS ── */
+    .bg-blob {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(120px);
+      pointer-events: none;
+      z-index: 0;
+    }
+    .blob1 { width: 600px; height: 600px; background: var(--glow1); top: -200px; left: -200px; animation: float1 12s ease-in-out infinite; }
+    .blob2 { width: 500px; height: 500px; background: var(--glow2); bottom: -150px; right: -150px; animation: float2 15s ease-in-out infinite; }
+    .blob3 { width: 300px; height: 300px; background: rgba(6,214,160,0.08); top: 50%; left: 50%; transform: translate(-50%,-50%); animation: float1 18s ease-in-out infinite reverse; }
+
+    @keyframes float1 { 0%,100%{transform:translate(0,0)} 50%{transform:translate(30px,20px)} }
+    @keyframes float2 { 0%,100%{transform:translate(0,0)} 50%{transform:translate(-20px,30px)} }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; width: 100%; z-index: 100;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1.2rem 3rem;
+      background: rgba(10,10,15,0.7);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-logo {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800; font-size: 1.2rem;
+      background: linear-gradient(135deg, var(--accent1), var(--accent2));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      letter-spacing: -0.5px;
+    }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      color: var(--text-muted); text-decoration: none;
+      font-size: 0.9rem; font-weight: 400;
+      transition: color 0.3s;
+      letter-spacing: 0.5px;
+    }
+    .nav-links a:hover { color: var(--accent1); }
+
+    /* ── SECTIONS ── */
+    section { position: relative; z-index: 1; }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh;
+      display: flex; align-items: center;
+      padding: 8rem 3rem 4rem;
+      max-width: 1200px; margin: 0 auto;
+    }
+    .hero-inner { max-width: 750px; }
+
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      background: rgba(255,107,53,0.12);
+      border: 1px solid rgba(255,107,53,0.3);
+      color: var(--accent1);
+      padding: 0.4rem 1rem; border-radius: 100px;
+      font-size: 0.8rem; font-weight: 500;
+      margin-bottom: 2rem;
+      animation: fadeUp 0.6s ease both;
+    }
+    .hero-badge::before { content: '●'; font-size: 0.5rem; animation: pulse 2s infinite; }
+    @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.3} }
+
+    .hero-name {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(3rem, 7vw, 5.5rem);
+      font-weight: 800;
+      line-height: 1.05;
+      letter-spacing: -2px;
+      margin-bottom: 0.5rem;
+      animation: fadeUp 0.6s 0.1s ease both;
+    }
+    .hero-name span {
+      background: linear-gradient(135deg, var(--accent1) 0%, var(--accent2) 60%, var(--accent3) 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+
+    .hero-title {
+      font-size: clamp(1.1rem, 2.5vw, 1.4rem);
+      color: var(--text-muted);
+      font-weight: 300;
+      margin-bottom: 1.5rem;
+      animation: fadeUp 0.6s 0.2s ease both;
+    }
+
+    .hero-desc {
+      font-size: 1.05rem;
+      color: var(--text-muted);
+      max-width: 560px;
+      line-height: 1.8;
+      margin-bottom: 2.5rem;
+      animation: fadeUp 0.6s 0.3s ease both;
+    }
+
+    .hero-cta {
+      display: flex; gap: 1rem; flex-wrap: wrap;
+      animation: fadeUp 0.6s 0.4s ease both;
+    }
+    .btn {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      padding: 0.85rem 1.8rem; border-radius: 12px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.95rem; font-weight: 500;
+      text-decoration: none; transition: all 0.3s;
+      cursor: pointer;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent1), var(--accent2));
+      color: white;
+      box-shadow: 0 8px 30px rgba(255,107,53,0.3);
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(255,107,53,0.4); }
+    .btn-outline {
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      background: var(--surface);
+    }
+    .btn-outline:hover { border-color: var(--accent1); color: var(--accent1); transform: translateY(-2px); }
+
+    .hero-scroll {
+      margin-top: 5rem;
+      display: flex; align-items: center; gap: 1rem;
+      color: var(--text-muted); font-size: 0.8rem;
+      animation: fadeUp 0.6s 0.5s ease both;
+    }
+    .scroll-line {
+      width: 60px; height: 1px;
+      background: linear-gradient(90deg, var(--accent1), transparent);
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── SHARED SECTION STYLES ── */
+    .section-wrap {
+      max-width: 1200px; margin: 0 auto;
+      padding: 6rem 3rem;
+    }
+    .section-label {
+      font-size: 0.75rem; letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--accent1);
+      font-weight: 500;
+      margin-bottom: 0.8rem;
+    }
+    .section-title {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 800;
+      letter-spacing: -1px;
+      margin-bottom: 3rem;
+    }
+    .section-title em {
+      font-style: normal;
+      background: linear-gradient(135deg, var(--accent1), var(--accent2));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+
+    /* ── ABOUT ── */
+    #about { background: var(--surface); }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem; align-items: start;
+    }
+    .about-text p {
+      color: var(--text-muted);
+      margin-bottom: 1.2rem;
+      font-size: 1rem;
+    }
+    .about-text p strong { color: var(--text); font-weight: 500; }
+
+    .about-stats {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;
+    }
+    .stat-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.5rem;
+      transition: transform 0.3s, border-color 0.3s;
+    }
+    .stat-card:hover { transform: translateY(-4px); border-color: var(--accent1); }
+    .stat-number {
+      font-family: 'Syne', sans-serif;
+      font-size: 2.2rem; font-weight: 800;
+      background: linear-gradient(135deg, var(--accent1), var(--accent2));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .stat-label { color: var(--text-muted); font-size: 0.85rem; margin-top: 0.3rem; }
+
+    /* ── COMPETENCES ── */
+    #competences { }
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+    .skill-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 2rem;
+      transition: all 0.3s;
+      position: relative; overflow: hidden;
+    }
+    .skill-card::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0; height: 3px;
+      background: linear-gradient(90deg, var(--accent1), var(--accent2));
+      transform: scaleX(0); transform-origin: left;
+      transition: transform 0.4s;
+    }
+    .skill-card:hover::before { transform: scaleX(1); }
+    .skill-card:hover { transform: translateY(-6px); border-color: rgba(255,107,53,0.3); }
+
+    .skill-icon {
+      font-size: 2rem; margin-bottom: 1rem;
+    }
+    .skill-name {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.1rem; font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+    .skill-desc { color: var(--text-muted); font-size: 0.9rem; }
+
+    .skill-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 1rem; }
+    .tag {
+      padding: 0.25rem 0.7rem;
+      border-radius: 100px;
+      font-size: 0.75rem; font-weight: 500;
+      background: rgba(255,107,53,0.1);
+      color: var(--accent1);
+      border: 1px solid rgba(255,107,53,0.2);
+    }
+    .tag.purple { background: rgba(124,58,237,0.1); color: #a78bfa; border-color: rgba(124,58,237,0.2); }
+    .tag.green  { background: rgba(6,214,160,0.1);  color: var(--accent3); border-color: rgba(6,214,160,0.2); }
+
+    /* ── PROJETS ── */
+    #projets { background: var(--surface); }
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 1.5rem;
+    }
+    .project-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 2rem;
+      transition: all 0.3s;
+      display: flex; flex-direction: column; gap: 1rem;
+    }
+    .project-card:hover { transform: translateY(-6px); border-color: rgba(124,58,237,0.4); box-shadow: 0 20px 60px rgba(124,58,237,0.1); }
+
+    .project-header {
+      display: flex; justify-content: space-between; align-items: flex-start;
+    }
+    .project-icon {
+      width: 48px; height: 48px; border-radius: 12px;
+      background: linear-gradient(135deg, var(--accent2), var(--accent1));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.4rem;
+    }
+    .project-type {
+      font-size: 0.75rem; letter-spacing: 1px;
+      text-transform: uppercase; color: var(--accent3);
+      font-weight: 500;
+    }
+    .project-name {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.2rem; font-weight: 700;
+    }
+    .project-desc { color: var(--text-muted); font-size: 0.9rem; }
+
+    /* ── FORMATION ── */
+    #formation {}
+    .timeline { position: relative; }
+    .timeline::before {
+      content: '';
+      position: absolute; left: 20px; top: 0; bottom: 0; width: 2px;
+      background: linear-gradient(180deg, var(--accent1), var(--accent2), transparent);
+    }
+    .timeline-item {
+      padding-left: 60px; margin-bottom: 3rem;
+      position: relative;
+    }
+    .timeline-dot {
+      position: absolute; left: 11px; top: 5px;
+      width: 20px; height: 20px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent1), var(--accent2));
+      box-shadow: 0 0 20px rgba(255,107,53,0.4);
+    }
+    .timeline-date {
+      font-size: 0.8rem; color: var(--accent1);
+      letter-spacing: 1px; text-transform: uppercase;
+      font-weight: 500; margin-bottom: 0.4rem;
+    }
+    .timeline-title {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.2rem; font-weight: 700; margin-bottom: 0.3rem;
+    }
+    .timeline-sub { color: var(--text-muted); font-size: 0.9rem; }
+
+    /* ── CONTACT ── */
+    #contact { background: var(--surface); }
+    .contact-inner {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center;
+    }
+    .contact-text .section-title { margin-bottom: 1rem; }
+    .contact-text p { color: var(--text-muted); font-size: 1rem; margin-bottom: 2rem; }
+    .contact-links { display: flex; flex-direction: column; gap: 1rem; }
+    .contact-link {
+      display: flex; align-items: center; gap: 1rem;
+      padding: 1rem 1.5rem;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      color: var(--text); text-decoration: none;
+      transition: all 0.3s;
+    }
+    .contact-link:hover { border-color: var(--accent1); transform: translateX(6px); color: var(--accent1); }
+    .contact-link-icon { font-size: 1.3rem; }
+    .contact-link-info small { display: block; color: var(--text-muted); font-size: 0.8rem; }
+
+    .contact-visual {
+      display: flex; align-items: center; justify-content: center;
+    }
+    .contact-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 2.5rem;
+      text-align: center;
+      width: 100%; max-width: 320px;
+    }
+    .contact-avatar {
+      width: 80px; height: 80px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent1), var(--accent2));
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Syne', sans-serif;
+      font-size: 2rem; font-weight: 800; color: white;
+      margin: 0 auto 1rem;
+    }
+    .contact-card-name {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.2rem; font-weight: 700; margin-bottom: 0.3rem;
+    }
+    .contact-card-role { color: var(--text-muted); font-size: 0.9rem; }
+    .available-badge {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      margin-top: 1rem;
+      background: rgba(6,214,160,0.1);
+      border: 1px solid rgba(6,214,160,0.3);
+      color: var(--accent3);
+      padding: 0.3rem 0.8rem; border-radius: 100px;
+      font-size: 0.75rem; font-weight: 500;
+    }
+    .available-badge::before { content: '●'; font-size: 0.5rem; animation: pulse 2s infinite; }
+
+    /* ── FOOTER ── */
+    footer {
+      text-align: center;
+      padding: 2rem;
+      border-top: 1px solid var(--border);
+      color: var(--text-muted); font-size: 0.85rem;
+      position: relative; z-index: 1;
+    }
+    footer span {
+      background: linear-gradient(135deg, var(--accent1), var(--accent2));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      font-weight: 600;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      nav { padding: 1rem 1.5rem; }
+      .nav-links { gap: 1rem; }
+      .section-wrap { padding: 4rem 1.5rem; }
+      #hero { padding: 7rem 1.5rem 3rem; }
+      .about-grid, .contact-inner { grid-template-columns: 1fr; gap: 2rem; }
+      .contact-visual { display: none; }
+      .timeline::before { left: 12px; }
+      .timeline-item { padding-left: 40px; }
+      .timeline-dot { left: 3px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Background blobs -->
+  <div class="bg-blob blob1"></div>
+  <div class="bg-blob blob2"></div>
+  <div class="bg-blob blob3"></div>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-logo">MB.</div>
+    <ul class="nav-links">
+      <li><a href="#about">À propos</a></li>
+      <li><a href="#competences">Compétences</a></li>
+      <li><a href="#projets">Projets</a></li>
+      <li><a href="#formation">Formation</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="hero-inner">
+      <div class="hero-badge">BTS SIO · Option SLAM · 1ère année</div>
+      <h1 class="hero-name">Mohamed<br><span>Beji</span></h1>
+      <p class="hero-title">Étudiant Développeur Logiciel & Applications</p>
+      <p class="hero-desc">
+        Passionné par le développement informatique, je construis mes compétences en programmation, bases de données et conception logicielle dans le cadre de mon BTS SIO option SLAM. Curieux, motivé et toujours prêt à apprendre.
+      </p>
+      <div class="hero-cta">
+        <a href="#contact" class="btn btn-primary">Me contacter →</a>
+        <a href="#projets" class="btn btn-outline">Voir mes projets</a>
+      </div>
+      <div class="hero-scroll">
+        <div class="scroll-line"></div>
+        <span>Défiler pour découvrir</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="section-wrap">
+      <p class="section-label">À propos</p>
+      <h2 class="section-title">Qui suis-<em>je</em> ?</h2>
+      <div class="about-grid">
+        <div class="about-text">
+          <p>Je m'appelle <strong>Mohamed Beji</strong>, étudiant en <strong>BTS SIO option SLAM</strong> (Solutions Logicielles et Applications Métiers). Je me forme pour devenir développeur et créer des applications qui répondent à de vrais besoins.</p>
+          <p>L'option SLAM m'apprend à <strong>concevoir, développer et maintenir</strong> des logiciels et applications. Je découvre chaque jour de nouveaux langages, outils et méthodes qui font partie du quotidien d'un développeur professionnel.</p>
+          <p>Je suis quelqu'un de <strong>rigoureux, curieux</strong> et qui aime résoudre des problèmes. Le code est pour moi un moyen de transformer des idées en solutions concrètes.</p>
+        </div>
+        <div class="about-stats">
+          <div class="stat-card">
+            <div class="stat-number">1ère</div>
+            <div class="stat-label">Année de BTS SIO</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number">SLAM</div>
+            <div class="stat-label">Option choisie</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number">∞</div>
+            <div class="stat-label">Curiosité & motivation</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number">100%</div>
+            <div class="stat-label">Investi dans ma formation</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMPETENCES -->
+  <section id="competences">
+    <div class="section-wrap">
+      <p class="section-label">Compétences</p>
+      <h2 class="section-title">Ce que <em>je maîtrise</em></h2>
+      <div class="skills-grid">
+
+        <div class="skill-card">
+          <div class="skill-icon">🌐</div>
+          <div class="skill-name">Développement Web</div>
+          <div class="skill-desc">Création de pages web structurées et stylisées, bases du développement front-end.</div>
+          <div class="skill-tags">
+            <span class="tag">HTML</span>
+            <span class="tag">CSS</span>
+            <span class="tag">JavaScript</span>
+          </div>
+        </div>
+
+        <div class="skill-card">
+          <div class="skill-icon">🗄️</div>
+          <div class="skill-name">Bases de données</div>
+          <div class="skill-desc">Conception et interrogation de bases de données relationnelles avec SQL.</div>
+          <div class="skill-tags">
+            <span class="tag purple">SQL</span>
+            <span class="tag purple">MySQL</span>
+            <span class="tag purple">Modélisation</span>
+          </div>
+        </div>
+
+        <div class="skill-card">
+          <div class="skill-icon">⚙️</div>
+          <div class="skill-name">Algorithmique</div>
+          <div class="skill-desc">Conception d'algorithmes, structures de données et logique de programmation.</div>
+          <div class="skill-tags">
+            <span class="tag green">Python</span>
+            <span class="tag green">Pseudo-code</span>
+            <span class="tag green">Logique</span>
+          </div>
+        </div>
+
+        <div class="skill-card">
+          <div class="skill-icon">🔒</div>
+          <div class="skill-name">Cybersécurité</div>
+          <div class="skill-desc">Notions de sécurité des systèmes, pare-feu, VLAN et bonnes pratiques.</div>
+          <div class="skill-tags">
+            <span class="tag">Réseaux</span>
+            <span class="tag">Firewall</span>
+            <span class="tag">VLAN</span>
+          </div>
+        </div>
+
+        <div class="skill-card">
+          <div class="skill-icon">🛠️</div>
+          <div class="skill-name">Outils & Méthodes</div>
+          <div class="skill-desc">Utilisation des outils professionnels du développeur et des méthodes de travail en équipe.</div>
+          <div class="skill-tags">
+            <span class="tag purple">Git</span>
+            <span class="tag purple">VS Code</span>
+            <span class="tag purple">Linux</span>
+          </div>
+        </div>
+
+        <div class="skill-card">
+          <div class="skill-icon">📋</div>
+          <div class="skill-name">Gestion de projet</div>
+          <div class="skill-desc">Compréhension du cycle de vie d'un projet informatique et rédaction de documentation.</div>
+          <div class="skill-tags">
+            <span class="tag green">Cahier des charges</span>
+            <span class="tag green">Documentation</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJETS -->
+  <section id="projets">
+    <div class="section-wrap">
+      <p class="section-label">Projets</p>
+      <h2 class="section-title">Mes <em>réalisations</em></h2>
+      <div class="projects-grid">
+
+        <div class="project-card">
+          <div class="project-header">
+            <div class="project-icon">💻</div>
+            <span class="project-type">Exercice · HTML/CSS</span>
+          </div>
+          <div class="project-name">Page Web Statique</div>
+          <div class="project-desc">Création d'une page web complète avec mise en forme CSS, navigation et contenu structuré en HTML.</div>
+          <div class="skill-tags">
+            <span class="tag">HTML</span>
+            <span class="tag">CSS</span>
+          </div>
+        </div>
+
+        <div class="project-card">
+          <div class="project-header">
+            <div class="project-icon" style="background: linear-gradient(135deg, var(--accent3), #0891b2);">🗃️</div>
+            <span class="project-type">Exercice · SQL</span>
+          </div>
+          <div class="project-name">Base de données relationnelle</div>
+          <div class="project-desc">Conception d'un schéma de base de données avec requêtes SQL (SELECT, JOIN, GROUP BY).</div>
+          <div class="skill-tags">
+            <span class="tag purple">SQL</span>
+            <span class="tag purple">MySQL</span>
+          </div>
+        </div>
+
+        <div class="project-card">
+          <div class="project-header">
+            <div class="project-icon" style="background: linear-gradient(135deg, #f59e0b, #ef4444);">🐍</div>
+            <span class="project-type">Exercice · Python</span>
+          </div>
+          <div class="project-name">Script Python</div>
+          <div class="project-desc">Développement de scripts Python pour automatiser des traitements de données et résoudre des exercices algorithmiques.</div>
+          <div class="skill-tags">
+            <span class="tag green">Python</span>
+            <span class="tag green">Algorithmes</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- FORMATION -->
+  <section id="formation">
+    <div class="section-wrap">
+      <p class="section-label">Parcours</p>
+      <h2 class="section-title">Ma <em>formation</em></h2>
+      <div class="timeline">
+
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-date">2025 — En cours</div>
+          <div class="timeline-title">BTS SIO — Option SLAM · CNED</div>
+          <div class="timeline-sub">Formation à distance au CNED · Spécialité Solutions Logicielles et Applications Métiers. Développement d'applications, bases de données, cybersécurité et gestion de projets informatiques.</div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-date">2024 — 2025</div>
+          <div class="timeline-title">BTS CIEL — Option Réseaux · Lycée Georges Brassens, Évry-Courcouronnes</div>
+          <div class="timeline-sub">Cybersécurité, Informatique et réseaux pour l'Industrie et les services numériques. Formation aux réseaux, infrastructures et systèmes embarqués.</div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-date">2024</div>
+          <div class="timeline-title">Baccalauréat</div>
+          <div class="timeline-sub">Obtention du diplôme du baccalauréat, point de départ vers la spécialisation en informatique.</div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="section-wrap">
+      <div class="contact-inner">
+        <div class="contact-text">
+          <p class="section-label">Contact</p>
+          <h2 class="section-title">Travaillons <em>ensemble</em></h2>
+          <p>N'hésite pas à me contacter pour toute opportunité de stage, projet ou collaboration. Je suis disponible et motivé !</p>
+          <div class="contact-links">
+            <a href="https://www.linkedin.com/in/mohamed-beji-71536b2b8" target="_blank" class="contact-link">
+              <span class="contact-link-icon">💼</span>
+              <div class="contact-link-info">
+                <strong>LinkedIn</strong>
+                <small>Mohamed Beji</small>
+              </div>
+            </a>
+          </div>
+        </div>
+        <div class="contact-visual">
+          <div class="contact-card">
+            <div class="contact-avatar">MB</div>
+            <div class="contact-card-name">Mohamed Beji</div>
+            <div class="contact-card-role">Étudiant BTS SIO SLAM</div>
+            <div class="available-badge">Disponible pour un stage</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>Conçu avec passion par <span>Mohamed Beji</span> · BTS SIO SLAM 2024–2026</p>
+  </footer>
+
+</body>
+</html>
